@@ -8,17 +8,17 @@
   </ItemGroup>
   <!-- Aspire hosting -->
   <ItemGroup>
-    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Azure.AppContainers" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Azure.ContainerRegistry" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Azure.ApplicationInsights" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Azure.KeyVault" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Azure.Storage" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Azure.AppContainers" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Azure.ContainerRegistry" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Azure.ApplicationInsights" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Azure.KeyVault" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Azure.Storage" Version="17.0.1" />
   </ItemGroup>
   <!-- Aspire Azure storage clients -->
   <ItemGroup>
-    <PackageVersion Include="Aspire.Azure.Storage.Blobs" Version="17.0.0" />
+    <PackageVersion Include="Aspire.Azure.Storage.Blobs" Version="17.0.1" />
     <PackageVersion Include="Azure.Storage.Blobs" Version="12.30.2" />
   </ItemGroup>
   <!-- Azure Functions worker -->
