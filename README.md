@@ -131,7 +131,7 @@ solo-dev-board/
 │   └── skills/                  # Agent skills (code review, ADRs, MudBlazor, etc.)
 ├── .cursor/
 │   ├── rules/                   # Cursor rules (C#, testing, ADR, markdown)
-│   └── commands/                # Cursor commands (code review loop, dependabot)
+│   └── commands/                # Cursor commands (code review loop, dependabot, update-dependencies)
 └── AGENTS.md                    # Agent operating instructions
 ```
 

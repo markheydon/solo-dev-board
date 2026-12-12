@@ -111,7 +111,17 @@ ctx.Services.AddMudServices();
 
 ---
 
-## Pitfall 8: MudAutocomplete — SearchFunc must be async
+## Pitfall 8: MudAutocomplete — dropdown does not open on focus alone (9.15+)
+
+**Symptom:** After upgrade, focusing the autocomplete via keyboard or test harness does not open the suggestion list; typing or clicking the adornment does.
+
+**Cause:** From MudBlazor 9.15.0, `MudAutocomplete` opens on interaction (for example typing or clicking the toggle) instead of on focus by default.
+
+**Fix:** Interact before asserting open state in tests (`InputAsync`, click the dropdown adornment, or set `OpenOnFocus="true"` when focus-open behaviour is required).
+
+---
+
+## Pitfall 9: MudAutocomplete — SearchFunc must be async
 
 **Symptom:** `MudAutocomplete` filter does not work or throws.
 
@@ -129,7 +139,7 @@ private async Task<IEnumerable<string>> SearchRepos(string value, CancellationTo
 
 ---
 
-## Pitfall 9: MudTooltip with `ShowOnFocus` does not open on click or tap
+## Pitfall 10: MudTooltip with `ShowOnFocus` does not open on click or tap
 
 **Symptom:** A tooltip with `ShowOnFocus="true"` appears when tabbing to the control but not when the user clicks, taps, or calls `FocusAsync()`.
 
@@ -139,7 +149,7 @@ private async Task<IEnumerable<string>> SearchRepos(string value, CancellationTo
 
 ---
 
-## Pitfall 10: MudMenu and MudPopover clipped or hidden
+## Pitfall 11: MudMenu and MudPopover clipped or hidden
 
 **Symptom:** Menu or popover content appears cut off, hidden behind other surfaces, or not visible near container edges.
 
@@ -153,7 +163,7 @@ private async Task<IEnumerable<string>> SearchRepos(string value, CancellationTo
 
 ---
 
-## Pitfall 11: MudForm validation state not updating as expected
+## Pitfall 12: MudForm validation state not updating as expected
 
 **Symptom:** Submit actions proceed while invalid fields are present, or validation messages do not appear until too late.
 
@@ -184,7 +194,7 @@ private async Task<IEnumerable<string>> SearchRepos(string value, CancellationTo
 
 ---
 
-## Pitfall 12: File upload accepted with no guardrails
+## Pitfall 13: File upload accepted with no guardrails
 
 **Symptom:** Unexpected file types or oversized files are processed.
 
@@ -198,7 +208,7 @@ private async Task<IEnumerable<string>> SearchRepos(string value, CancellationTo
 
 ---
 
-## Pitfall 13: Tabs lose intended active panel after rerender
+## Pitfall 14: Tabs lose intended active panel after rerender
 
 **Symptom:** Active tab jumps back unexpectedly after state changes.
 

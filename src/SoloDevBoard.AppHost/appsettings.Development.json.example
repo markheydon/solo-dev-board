@@ -1,5 +1,9 @@
 {
   "Parameters": {
+    "hosted-sign-in-enabled": "false",
+    "hosted-admission-enabled": "true",
+    "allowed-user-logins": "<your-github-login>",
+    "allowed-org-logins": "-",
     "auth-secrets-vault-name": "kv-solodevboard-dev",
     "auth-secrets-vault-resource-group": "rg-solodevboard-dev"
   }

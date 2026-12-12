@@ -8,6 +8,7 @@ Reference for operators migrating authentication secrets. Do not commit secret v
 |----------------------|-------------------|----------|----------------|------------------|
 | `gh-pat` | `GitHubAuth:PersonalAccessToken` | Required | `-` / omitted | Yes |
 | `gh-app-client-secret` | `GitHubAuth:HostedGitHubAppClientSecret` | `-` / omitted | Required | Yes |
+| `gh-app-client-id` (dev vault only) | `Parameters__gh_app_client_id` via `sv run` / AppHost | Optional | Optional | No (OAuth client ID; stored for maintainer convenience) |
 
 ## Vault placement
 
@@ -24,7 +25,7 @@ Aspire logical name remains `auth-secrets`; Azure resource names follow [ADR-002
 ## Out of scope for app Key Vault
 
 - `ROADMAP_PROJECT_TOKEN` (GitHub Actions only)
-- Non-secret AppHost parameters (`gh-app-client-id`, allow-lists, feature toggles)
+- Non-secret AppHost parameters at deploy (allow-lists, feature toggles). Exception: optional `gh-app-client-id` in the **dev** vault for Solo Dev Vault; see [solo-dev-vault-local-development.md](../docs/solo-dev-vault-local-development.md)
 - `DocsCapture:Enabled` (local App user settings only)
 
 ## References

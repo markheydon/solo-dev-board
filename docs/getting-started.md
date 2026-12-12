@@ -179,13 +179,25 @@ Recommended for maintainers working across several machines, Dev Containers, or 
 
 Local parameter values always override Key Vault when both are set.
 
+### Path C: Solo Dev Vault (`sv run`)
+
+For the **Solo Hub Board dev container** (and other environments with the [`solo-dev-vault`](https://github.com/markheydon/solo-dev-vault) CLI), use committed [`solo-vault.json`](../solo-vault.json) at the repository root plus gitignored `appsettings.Development.json` for **mode and allow-lists only**. Run Aspire from the repo root so secrets load into the AppHost process:
+
+```bash
+az login
+sv run aspire start --apphost src/SoloDevBoard.AppHost/SoloDevBoard.AppHost.csproj
+```
+
+Toggle **PAT-only local trusted mode** versus **hosted sign-in** by setting `hosted-sign-in-enabled` to `false` or `true` in `appsettings.Development.json` (keep admission lists configured for hosted tests). Do not set `hosted-sign-in-enabled` to `true` and expect PAT behaviour. Full steps, vault secret names, and troubleshooting: [Solo Dev Vault local development](solo-dev-vault-local-development.md).
+
 ### Path A versus Path B (summary)
 
-| | Path A | Path B |
-|---|---|---|
-| Setup | `aspire secret set Parameters:gh-pat "…"` | Populate dev vault; configure vault name/RG |
-| Azure | Not required | `az login` + RBAC on dev vault only |
-| Deploy to Azure | Separate operator steps (vault required) | Same |
+| | Path A | Path B | Path C (`sv run`) |
+|---|---|---|---|
+| Setup | `aspire secret set Parameters:gh-pat "…"` | Populate dev vault; configure vault name/RG | `solo-vault.json` + Development JSON for mode |
+| Azure | Not required | `az login` + RBAC on dev vault only | Same as Path B for vault read |
+| Start command | `aspire start …` | `aspire start …` (plus subscription env for pure Path B) | `sv run aspire start …` from repo root |
+| Deploy to Azure | Separate operator steps (vault required) | Same | Same |
 
 Solo Dev Board is configured via `appsettings.json` and environment variables. **Never commit secrets to source control.**
 
