@@ -12,7 +12,8 @@ Path B uses Key Vault only for the two **secret** parameters (`gh-pat` and `gh-a
 | --- | --- | --- |
 | `gh-pat` | Secret name `gh-pat` | Omit or `-` when the vault supplies PAT |
 | `gh-app-client-secret` | Secret name `gh-app-client-secret` | Omit or `-` when the vault supplies the client secret |
-| `hosted-sign-in-enabled`, `gh-app-client-id`, allow-lists, `hosted-admission-enabled` | No | `appsettings.Development.json`, dashboard, or `Parameters__*` env vars |
+| `gh-app-client-id` | Optional on **dev** vault only (`gh-app-client-id`) for [Solo Dev Vault `sv run`](solo-dev-vault-local-development.md); not used by Aspire `GetSecret` | Otherwise `appsettings.Development.json`, dashboard, or `Parameters__*` env vars |
+| `hosted-sign-in-enabled`, allow-lists, `hosted-admission-enabled` | No | `appsettings.Development.json`, dashboard, or `Parameters__*` env vars |
 
 Full parameter reference: [Getting Started — AppHost parameters](getting-started.md#apphost-parameters-aspire). Secret naming: [Key Vault secret inventory](../plan/KEY_VAULT_SECRET_INVENTORY.md).
 
@@ -98,6 +99,12 @@ az keyvault secret set --vault-name "$DEV_VAULT" --name "gh-app-client-secret" -
 ```bash
 az keyvault secret set --vault-name "$DEV_VAULT" --name "gh-pat" --value "-"
 az keyvault secret set --vault-name "$DEV_VAULT" --name "gh-app-client-secret" --value "<github-app-client-secret>"
+```
+
+For [Solo Dev Vault `sv run`](solo-dev-vault-local-development.md) on the dev vault, also store the GitHub App OAuth client ID (non-secret at deploy, but convenient in Key Vault for local hosted tests):
+
+```bash
+az keyvault secret set --vault-name "$DEV_VAULT" --name "gh-app-client-id" --value "<github-app-client-id>"
 ```
 
 Staging and production CD tiers use hosted sign-in: store a real `gh-app-client-secret` and `-` for `gh-pat` unless you intentionally run PAT on a self-hosted deploy (see [deployment — PAT self-hoster](deployment.md#self-hoster-deployment-pat-only-local-trusted-mode)).

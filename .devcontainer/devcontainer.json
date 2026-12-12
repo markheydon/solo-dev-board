@@ -6,9 +6,10 @@
 		"ghcr.io/devcontainers/features/docker-in-docker:4": {},
 		"ghcr.io/devcontainers/features/github-cli:1": {},
 		"ghcr.io/devcontainers/features/azure-cli:1": {},
+		"ghcr.io/markheydon/devcontainer-features/solo-dev-vault:1": {},
 		"ghcr.io/markheydon/devcontainer-features/spec-kit:1": {},
 		"ghcr.io/markheydon/devcontainer-features/dev-agent-tools:1": {},
-		"ghcr.io/stu-bell/devcontainer-features/cursor-cli:0": {}
+		"ghcr.io/markheydon/devcontainer-features/cursor-cli:1": {}
 	},
 	"mounts": [
 		{

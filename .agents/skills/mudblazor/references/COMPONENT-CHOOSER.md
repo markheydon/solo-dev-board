@@ -90,6 +90,7 @@ Use this section for components available in the official MudBlazor overview tha
 | UI Pattern | MudBlazor Component | Notes |
 |------------|---------------------|-------|
 | Grouped adjacent actions | `MudButtonGroup` | See `BUTTONS.md` for grouping guidance. |
+| Primary action with alternate menu choices | `MudSplitButton` | Default action plus overflow alternatives (9.15+). |
 | Icon toggle state control | `MudToggleIconButton` | Use for pinned, favourite, and similar icon-first booleans. |
 | Long-page return affordance | `MudScrollToTop` | Prefer over custom JavaScript scrolling controls. |
 | Section command strip | `MudToolBar` | Use for local command areas inside sections and cards. |

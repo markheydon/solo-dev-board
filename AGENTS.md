@@ -45,6 +45,7 @@ Bump plugin `gitRef` values per [`docs/maintaining-agent-skills.md`](docs/mainta
 | --- | --- |
 | `create-architectural-decision-record` | Creating or major-updating an ADR |
 | `project-documentation` | Diátaxis and project-aware docs (README, `docs/`, placement) |
+| `update-dependencies` | Updating dependencies while respecting pinned frameworks and aligned release trains |
 | `code-review` | PR or branch review before merge (see [`.cursor/commands/loop-code-review.md`](.cursor/commands/loop-code-review.md)) |
 | `implementation-guardrails` | Non-trivial implementation: architecture fit, proportionality, root-cause fixes, build/test discipline |
 | `mudblazor` | Blazor UI pages and components (MudBlazor patterns) |
