@@ -17,7 +17,7 @@ Withdrawn [ADR-0046](../../adr/adr-0046-overnight-inventory-functions-and-sql.md
 
 The AppHost opts into the Aspire CLI bundle (`AspireUseCliBundle=true`). Dashboard and DCP orchestration binaries come from the Aspire CLI on `PATH` (or the SDK-paired `Aspire.Cli` via `dnx` when no CLI is installed). Keep your local `aspire` version aligned with the AppHost hosting packages (`17.0.0` today): run `aspire --version` and upgrade with `aspire update --self` when needed.
 
-GitHub authentication is configured through **AppHost parameters**. Local **Path A** injects secret parameters directly (`aspire secret set`). Local **Path B** and **deploy** read pre-populated secrets from an existing Azure Key Vault via `GetSecret` references.
+GitHub authentication is configured through **AppHost parameters**. Local **Path A** injects secret parameters directly (`aspire secret set`). Local **Path B** and **deploy** read pre-populated secrets from an existing Azure Key Vault via `GetSecret` references. Maintainers in the dev container can use **Path C** ([Solo Dev Vault](../../docs/solo-dev-vault-local-development.md)): `sv run aspire start …` with root `solo-vault.json`.
 
 Use `-` on inactive parameters. Shipped defaults are in `src/SoloDevBoard.AppHost/appsettings.json`; staging and production tier defaults are in `appsettings.Staging.json` and `appsettings.Production.json` respectively (hosted sign-in enabled for CD tiers only — no operator hostnames or allow-lists). Operator-specific deploy values (callback URL, custom domain, GitHub App client ID, allow-lists) must be supplied via `Parameters__*` environment variables or GitHub Environment variables — not committed in appsettings. Values saved from the Aspire dashboard are stored in user secrets and **override** those defaults.
 
@@ -108,7 +108,7 @@ The `web` resource registers `GET /health` as the Container App readiness probe 
 
 **Local Path A:** `aspire secret set` on `gh-pat` / `gh-app-client-secret` (no Azure).
 
-**Local Path B:** unset local secrets; set `auth-secrets-vault-name` and `auth-secrets-vault-resource-group` in `appsettings.Development.json` (see `appsettings.Development.json.example`); `az login` with dev vault access. Hosted sign-in still needs non-secret parameters locally (client ID, allow-lists).
+**Local Path B:** unset local secrets; set `auth-secrets-vault-name` and `auth-secrets-vault-resource-group` in `appsettings.Development.json` (see `appsettings.Development.json.example`); `az login` with dev vault access. Hosted sign-in still needs non-secret parameters locally (client ID, allow-lists) unless using Path C (`sv run` loads client ID from the dev vault per `solo-vault.json`).
 
 **Deploy:** `PublishAsExisting` on the tier vault (`auth-secrets` / `auth-secrets-staging` by default in appsettings). Populate secrets in the vault before CD; do not rely on `GH_PAT` / `GH_APP_CLIENT_SECRET` in GitHub Actions.
 

@@ -71,7 +71,9 @@ internal sealed class AppHostParameters
         githubPat = githubPat.WithDescription(
             "GitHub PAT for PAT-only local trusted mode. Set to '-' via the dashboard for hosted sign-in. Your GitHub login is resolved automatically from the token.");
 
-        var ghAppClientId = builder.AddParameter("gh-app-client-id")
+        var ghAppClientId = builder.AddParameter(
+                "gh-app-client-id",
+                AppHostDeployParameterResolver.Resolve(builder.Configuration, "gh-app-client-id"))
             .WithDescription("GitHub App OAuth client ID for hosted sign-in. Set to '-' for PAT-only local trusted mode.");
 
         var ghAppClientSecret = pathBAuthSecretsVaultConfigured

@@ -1,0 +1,8 @@
+{
+  "vault": "kv-solodevboard-dev",
+  "environment": {
+    "Parameters__gh_pat": "gh-pat",
+    "Parameters__gh_app_client_id": "gh-app-client-id",
+    "Parameters__gh_app_client_secret": "gh-app-client-secret"
+  }
+}
