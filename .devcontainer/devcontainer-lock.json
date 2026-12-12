@@ -20,20 +20,25 @@
       "resolved": "ghcr.io/markheydon/devcontainer-features/aspire-cli@sha256:e93612871b07cba049df1dd504f1e2c9debd2e94f8e0cc11689c9b9e75999311",
       "integrity": "sha256:e93612871b07cba049df1dd504f1e2c9debd2e94f8e0cc11689c9b9e75999311"
     },
+    "ghcr.io/markheydon/devcontainer-features/cursor-cli:1": {
+      "version": "1.0.0",
+      "resolved": "ghcr.io/markheydon/devcontainer-features/cursor-cli@sha256:df1c6cb68966952aa7dbc501f7625788fae202b163ab6f1607856526b19e2c62",
+      "integrity": "sha256:df1c6cb68966952aa7dbc501f7625788fae202b163ab6f1607856526b19e2c62"
+    },
     "ghcr.io/markheydon/devcontainer-features/dev-agent-tools:1": {
       "version": "1.1.0",
       "resolved": "ghcr.io/markheydon/devcontainer-features/dev-agent-tools@sha256:13cc35114ffce44250896ef60baed7c70bc7ce18c7365105d5f70b5f76500042",
       "integrity": "sha256:13cc35114ffce44250896ef60baed7c70bc7ce18c7365105d5f70b5f76500042"
     },
+    "ghcr.io/markheydon/devcontainer-features/solo-dev-vault:1": {
+      "version": "1.0.1",
+      "resolved": "ghcr.io/markheydon/devcontainer-features/solo-dev-vault@sha256:cc5c6b57500aa506771ebce1921488a90349a767ec406fbbc2da080f1fe83f64",
+      "integrity": "sha256:cc5c6b57500aa506771ebce1921488a90349a767ec406fbbc2da080f1fe83f64"
+    },
     "ghcr.io/markheydon/devcontainer-features/spec-kit:1": {
       "version": "1.0.8",
       "resolved": "ghcr.io/markheydon/devcontainer-features/spec-kit@sha256:bdfed96da71c2336dddf4cfbee5baddd4b8d3c64fdee62166fa67aaf1c79bbe1",
       "integrity": "sha256:bdfed96da71c2336dddf4cfbee5baddd4b8d3c64fdee62166fa67aaf1c79bbe1"
-    },
-    "ghcr.io/stu-bell/devcontainer-features/cursor-cli:0": {
-      "version": "0.1.0",
-      "resolved": "ghcr.io/stu-bell/devcontainer-features/cursor-cli@sha256:d524f4a32d6aaac920c5673968deeba1b2344b7dda28079cc5117cb470b09d84",
-      "integrity": "sha256:d524f4a32d6aaac920c5673968deeba1b2344b7dda28079cc5117cb470b09d84"
     }
   }
 }
