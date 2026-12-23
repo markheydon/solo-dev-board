@@ -17,6 +17,10 @@
     <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
     <PackageVersion Include="Aspire.Hosting.Azure.Storage" Version="17.0.2" />
   </ItemGroup>
+  <!-- https://github.com/markheydon/solo-dev-board/security/dependabot/15 -->
+  <ItemGroup>
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
+  </ItemGroup>
   <!-- Aspire Azure storage clients -->
   <ItemGroup>
     <PackageVersion Include="Aspire.Azure.Storage.Blobs" Version="17.0.2" />
@@ -43,12 +47,12 @@
   <!-- UI -->
   <ItemGroup>
     <!-- When MudBlazor's version changes, refresh .agents/skills/mudblazor/ in the same PR (see SKILL.md baseline). -->
-    <PackageVersion Include="MudBlazor" Version="9.16.0" />
+    <PackageVersion Include="MudBlazor" Version="9.17.0" />
   </ItemGroup>
   <!-- Content and serialisation -->
   <ItemGroup>
     <PackageVersion Include="Markdig" Version="1.8.0" />
-    <PackageVersion Include="MessagePack" Version="4.1.1" />
+    <PackageVersion Include="MessagePack" Version="4.1.2" />
   </ItemGroup>
   <!-- Observability -->
   <ItemGroup>
@@ -67,7 +71,7 @@
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
-    <PackageVersion Include="AngleSharp" Version="1.11.2" />
+    <PackageVersion Include="AngleSharp" Version="1.11.3" />
     <PackageVersion Include="Deque.AxeCore.Commons" Version="4.14.0" />
     <PackageVersion Include="Deque.AxeCore.Playwright" Version="4.14.0" />
     <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
