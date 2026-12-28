@@ -139,11 +139,10 @@ public static class AccessibilityHelpers
 
         if (routePath == "/")
         {
-            await Expect(page.GetByRole(AriaRole.Heading, new() { Name = "Home" })).ToBeVisibleAsync();
-            await Expect(page.Locator("a.mud-button-filled-primary")).ToHaveCountAsync(8, new() { Timeout = 15_000 });
+            await WaitForHomeFeatureLinksReadyAsync(page);
+            await WaitForFilledPrimaryButtonContrastReadyAsync(page);
         }
 
-        await WaitForFilledPrimaryButtonContrastReadyAsync(page);
         await WaitForFilledButtonBackgroundsToSettleAsync(page);
     }
 
@@ -178,6 +177,32 @@ public static class AccessibilityHelpers
             }));
 
         Assert.Fail($"Critical/serious accessibility violations on {context}:\n{summary}");
+    }
+
+    private static async Task WaitForHomeFeatureLinksReadyAsync(IPage page)
+    {
+        await Expect(page.GetByRole(AriaRole.Heading, new() { Name = "Home" })).ToBeVisibleAsync();
+        var grid = page.GetByTestId("home-feature-grid");
+        await Expect(grid).ToBeVisibleAsync();
+        var featurePanels = grid.Locator("[aria-label$=' panel']");
+        var openFeatureLinks = grid.GetByRole(AriaRole.Link, new() { NameRegex = new Regex("^Open ") });
+        var deadline = DateTime.UtcNow.AddSeconds(15);
+
+        while (DateTime.UtcNow < deadline)
+        {
+            var panelCount = await featurePanels.CountAsync();
+            var linkCount = await openFeatureLinks.CountAsync();
+            if (panelCount > 0 && panelCount == linkCount)
+            {
+                return;
+            }
+
+            await Task.Delay(100);
+        }
+
+        var panels = await featurePanels.CountAsync();
+        var links = await openFeatureLinks.CountAsync();
+        Assert.Fail($"Home feature links did not finish rendering within 15 seconds (panels: {panels}, links: {links}).");
     }
 
     private static async Task WaitForFilledPrimaryButtonContrastReadyAsync(IPage page)
@@ -232,6 +257,8 @@ public static class AccessibilityHelpers
 
             await Task.Delay(100);
         }
+
+        Assert.Fail("Primary filled button contrast did not reach readiness within 5 seconds.");
     }
 
     private static async Task WaitForFilledButtonBackgroundsToSettleAsync(IPage page)
@@ -264,5 +291,7 @@ public static class AccessibilityHelpers
 
             await Task.Delay(100);
         }
+
+        Assert.Fail("Filled button background colours did not settle within 5 seconds.");
     }
 }
