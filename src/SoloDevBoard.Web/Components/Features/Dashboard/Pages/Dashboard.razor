@@ -7,7 +7,7 @@
     <MudText Typo="Typo.h4">Home</MudText>
     <MudText Typo="Typo.body2" Color="Color.Secondary">Navigate to each @ProductBranding.DisplayName feature from a single starting point.</MudText>
 
-    <MudGrid>
+    <MudGrid data-testid="home-feature-grid">
         @foreach (var feature in features)
         {
             <MudItem xs="12" sm="6" xl="4">
