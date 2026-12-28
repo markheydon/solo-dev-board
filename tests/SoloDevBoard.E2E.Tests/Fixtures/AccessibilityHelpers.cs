@@ -175,7 +175,8 @@ public static class AccessibilityHelpers
 
     private static async Task WaitForFilledButtonBackgroundsToSettleAsync(IPage page)
     {
-        var filledButtons = page.Locator("button.mud-button-filled:enabled");
+        // MudButton with Href renders as <a class="mud-button-filled">, not <button>.
+        var filledButtons = page.Locator("button.mud-button-filled:enabled, a.mud-button-filled");
         var deadline = DateTime.UtcNow.AddSeconds(5);
 
         while (DateTime.UtcNow < deadline)
@@ -189,7 +190,7 @@ public static class AccessibilityHelpers
             var settled = await filledButtons.EvaluateAllAsync<bool>(
                 @"buttons => buttons.every(button => {
                     const backgroundColor = getComputedStyle(button).backgroundColor;
-                    if (backgroundColor === 'transparent') return true;
+                    if (backgroundColor === 'transparent') return false;
                     const rgbaMatch = backgroundColor.match(/^rgba\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*,\s*([\d.]+)\s*\)$/);
                     if (rgbaMatch) return Number.parseFloat(rgbaMatch[1]) >= 1;
                     return /^rgb\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*\)$/.test(backgroundColor);
